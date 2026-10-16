@@ -675,6 +675,100 @@
     border-radius: 50%;
   }
 
+  /* CALENDAR */
+  #calendar { padding-bottom: 80px; }
+
+  .cal-wrap {
+    --hh: 48px;
+    margin: 0 60px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    overflow-x: auto;
+  }
+
+  .cal-board {
+    display: grid;
+    grid-template-columns: 56px repeat(5, minmax(140px, 1fr));
+    min-width: 760px;
+  }
+
+  .cal-head {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 12px 0;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+  }
+  .cal-head:first-child { border-left: none; }
+
+  .cal-times span {
+    display: block;
+    height: var(--hh);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-align: right;
+    padding: 2px 8px 0 0;
+  }
+
+  .cal-day {
+    position: relative;
+    height: calc(12 * var(--hh));
+    border-left: 1px solid var(--border);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px);
+    background-size: 100% var(--hh);
+  }
+
+  .cal-event {
+    position: absolute;
+    left: 3px; right: 3px;
+    top: calc((var(--s) - 8) * var(--hh));
+    height: calc(var(--d) * var(--hh) - 2px);
+    padding: 6px 8px;
+    overflow: hidden;
+    border-left: 3px solid var(--c, var(--accent3));
+    background: color-mix(in srgb, var(--c, var(--accent3)) 16%, var(--surface));
+    transition: background 0.3s, transform 0.2s;
+  }
+  .cal-event:hover {
+    background: color-mix(in srgb, var(--c, var(--accent3)) 28%, var(--surface));
+    transform: translateY(-1px);
+  }
+  .cal-event.lecture  { --c: var(--accent); }
+  .cal-event.exercise { --c: var(--accent3); }
+  .cal-event.other    { --c: var(--accent2); }
+
+  .cal-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--c);
+    letter-spacing: 0.04em;
+    margin-bottom: 3px;
+  }
+  .cal-title { font-size: 12px; font-weight: 600; line-height: 1.3; }
+  .cal-type  { font-size: 11px; color: var(--muted); }
+
+  .cal-legend {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    padding: 16px 60px 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; color: var(--muted);
+  }
+  .cal-legend i {
+    display: inline-block; width: 10px; height: 10px;
+    margin-right: 8px; background: var(--c);
+  }
+
+  @media (max-width: 900px) {
+    .cal-wrap { margin: 0 24px; }
+    .cal-legend { padding: 16px 24px 0; }
+  }
+
   /* TOOLS */
   #tools { padding-bottom: 80px; }
 
@@ -851,6 +945,7 @@
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#education">Education</a></li>
+    <li><a href="#calendar">Calendar</a></li>
     <li><a href="#tools">Tools</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -1072,6 +1167,96 @@
       <div class="edu-period">Jan 2019 – Dec 2022</div>
       <div class="edu-decoration"></div>
     </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section id="calendar">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">Weekly Schedule</div>
+    <h2 class="section-title">Timetable<br>WiSe 26/27</h2>
+  </div>
+
+  <div class="cal-wrap fade-in">
+    <div class="cal-board">
+      <div class="cal-head"></div>
+      <div class="cal-head">Mon</div>
+      <div class="cal-head">Tue</div>
+      <div class="cal-head">Wed</div>
+      <div class="cal-head">Thu</div>
+      <div class="cal-head">Fri</div>
+
+      <div class="cal-times">
+        <span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span>
+        <span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span>
+        <span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span>
+      </div>
+
+      <!-- Mon -->
+      <div class="cal-day">
+        <div class="cal-event lecture" style="--s:13.25; --d:1.5">
+          <div class="cal-time">13:15 – 14:45</div>
+          <div class="cal-title">Advanced Ethics of Machine Learning</div>
+          <div class="cal-type">Lecture</div>
+        </div>
+      </div>
+
+      <!-- Tue -->
+      <div class="cal-day">
+        <div class="cal-event lecture" style="--s:15; --d:1.5">
+          <div class="cal-time">15:00 – 16:30</div>
+          <div class="cal-title">Advanced Machine Learning</div>
+          <div class="cal-type">Lecture</div>
+        </div>
+      </div>
+
+      <!-- Wed -->
+      <div class="cal-day">
+        <div class="cal-event exercise" style="--s:9.75; --d:1.5">
+          <div class="cal-time">09:45 – 11:15</div>
+          <div class="cal-title">Advanced Machine Learning</div>
+          <div class="cal-type">Exercise</div>
+        </div>
+        <div class="cal-event lecture" style="--s:11.5; --d:1.5">
+          <div class="cal-time">11:30 – 13:00</div>
+          <div class="cal-title">Linear Models and Regression</div>
+          <div class="cal-type">Lecture</div>
+        </div>
+        <div class="cal-event other" style="--s:15; --d:3">
+          <div class="cal-time">15:00 – 18:00</div>
+          <div class="cal-title">Language Course</div>
+        </div>
+      </div>
+
+      <!-- Thu -->
+      <div class="cal-day">
+        <div class="cal-event exercise" style="--s:11.5; --d:1.5">
+          <div class="cal-time">11:30 – 13:00</div>
+          <div class="cal-title">Linear Models and Regression</div>
+          <div class="cal-type">Exercise</div>
+        </div>
+        <div class="cal-event lecture" style="--s:15; --d:4">
+          <div class="cal-time">15:00 – 19:00</div>
+          <div class="cal-title">Deep Learning for Social Analytics</div>
+          <div class="cal-type">Module</div>
+        </div>
+      </div>
+
+      <!-- Fri -->
+      <div class="cal-day">
+        <div class="cal-event lecture" style="--s:8; --d:1.5">
+          <div class="cal-time">08:00 – 09:30</div>
+          <div class="cal-title">Advanced Ethics of Machine Learning</div>
+          <div class="cal-type">Lecture</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cal-legend fade-in">
+    <span style="--c:var(--accent)"><i></i>Lecture / Module</span>
+    <span style="--c:var(--accent3)"><i></i>Exercise</span>
+    <span style="--c:var(--accent2)"><i></i>Other</span>
   </div>
 </section>
 
